@@ -3,7 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 
 const aiChat = require('./ai');
-const { handle } = require('./lib/route');
+const sessionsRouter = require('./sessions');
 
 const app = express();
 
@@ -11,7 +11,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// AI 接口
+// 会话管理（列表、新建、详情、重置）
+app.use('/api/sessions', sessionsRouter);
+
+// AI 流式对话（带 sessionId 落库）
 app.post('/api/chat', aiChat);
 
 // 启动服务
